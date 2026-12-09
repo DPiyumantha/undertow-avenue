@@ -52,8 +52,6 @@ A three.js or game-engine background helps but isn't required. The game logic is
 | 4. Mobile polish | 1–2 days | |
 | 5. Release | 1–2 days of work | about 2–3 weeks, mainly Google's 14-day closed test (personal accounts) and review |
 
-That is about 6–11 developer days. It could be more if phone performance needs deeper work, because the game has only been tested in desktop browsers.
-
 ## Quick start
 
 ```
