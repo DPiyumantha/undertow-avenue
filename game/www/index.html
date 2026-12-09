@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Undertow Avenue</title>
 <link rel="stylesheet" href="fonts/overpass.css">
 <style>
@@ -10,7 +10,7 @@
    COLOUR  bottle-green water, coral sun, rescue orange; signs in street green and white
    TYPE    Overpass, drawn from American road-sign lettering
    LAYOUT  scene full-bleed; sign hangs top left, start arrow bottom left; on a phone sign top, arrow bottom */
-:root{color-scheme:dark;--sign:#00633f;--white:#fbfffb;--black:#101312;--orange:#ff5a1f}
+:root{color-scheme:dark;--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sr:var(--safe-area-inset-right,env(safe-area-inset-right,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--sl:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--sign:#00633f;--white:#fbfffb;--black:#101312;--orange:#ff5a1f}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;background:#12302d;color:var(--white);font:600 16px/1.4 Overpass,"Arial Narrow",Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
@@ -18,7 +18,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#12302d;color:var(--wh
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .sign{background:var(--sign);border-radius:8px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px var(--white),0 8px 24px #0006}
-.screen{position:fixed;inset:0;padding:0 max(16px,4vw) max(20px,4vh);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.screen{position:fixed;inset:0;padding:var(--st) calc(max(16px,4vw) + var(--sr)) calc(max(20px,4vh) + var(--sb)) calc(max(16px,4vw) + var(--sl));display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;pointer-events:none}
 .screen>*{pointer-events:auto}
 .hang{position:relative;margin-top:44px;transform-origin:50% -44px;animation:sway 5s ease-in-out infinite}
 .hang::before,.hang::after{content:"";position:absolute;bottom:100%;width:5px;height:60px;background:#1c2422}
@@ -36,26 +36,26 @@ h1{font-size:clamp(34px,6vw,64px);white-space:nowrap}
 .keys b{font-weight:900}
 .bestline{font-weight:800;font-size:18px;text-shadow:0 1px 6px #001a,0 0 2px #000a}
 #hud{position:fixed;inset:0;pointer-events:none}
-.odo{position:absolute;left:max(12px,2vw);top:max(12px,2vw);padding:11px 18px 8px;min-width:170px}
+.odo{position:absolute;left:calc(max(12px,2vw) + var(--sl));top:calc(max(12px,2vw) + var(--st));padding:11px 18px 8px;min-width:170px}
 .odo b{display:block;font-size:44px;font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .odo b small{font-size:20px;font-weight:800;margin-left:5px}
 .odo span{font-weight:800;font-size:16px}
-.tr{position:absolute;right:max(12px,2vw);top:max(12px,2vw);display:flex;gap:8px;align-items:center;pointer-events:auto}
+.tr{position:absolute;right:calc(max(12px,2vw) + var(--sr));top:calc(max(12px,2vw) + var(--st));display:flex;gap:8px;align-items:center;pointer-events:auto}
 .tr span{font-weight:800;font-size:16px;margin-right:6px;text-shadow:0 1px 5px #000b;white-space:nowrap}
 .ic{width:44px;height:44px;border-radius:8px;background:#101312cc;display:grid;place-items:center}
 .ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.gauges{position:absolute;left:max(12px,2vw);bottom:max(14px,2vw);width:min(250px,56vw);display:grid;gap:9px;padding:12px 14px;background:#101312c7;border-radius:8px}
+.gauges{position:absolute;left:calc(max(12px,2vw) + var(--sl));bottom:calc(max(14px,2vw) + var(--sb));width:min(250px,56vw);display:grid;gap:9px;padding:12px 14px;background:#101312c7;border-radius:8px}
 .row{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:8px;font-weight:800;font-size:15px;line-height:1}
 .pips{display:flex;gap:5px}.pips i{flex:1;height:13px;border-radius:3px;background:var(--orange)}.pips i.off{background:#ffffff26}
 .bar{height:13px;border-radius:3px;background:#ffffff26;overflow:hidden}.bar i{display:block;height:100%;width:100%;transform-origin:0 0;background:#ffe9c9}
 #wbar i{background:#58d6b4}#wbar.near i{background:#ff3b30}
-#say{position:absolute;left:0;right:0;top:21%;text-align:center;font-weight:900;font-size:clamp(22px,3.6vw,36px);text-shadow:0 2px 12px #000a,0 0 3px #0008;opacity:0;transition:opacity .25s;padding:0 16px}
+#say{position:absolute;left:var(--sl);right:var(--sr);top:21%;text-align:center;font-weight:900;font-size:clamp(22px,3.6vw,36px);text-shadow:0 2px 12px #000a,0 0 3px #0008;opacity:0;transition:opacity .25s;padding:0 16px}
 #say.on{opacity:1}
-#boost{position:absolute;right:max(14px,2vw);bottom:max(16px,2vw);width:92px;height:92px;border-radius:50%;background:var(--orange);color:#1b0a03;font-weight:900;font-size:19px;pointer-events:auto;display:none;box-shadow:inset 0 0 0 5px #fff3,0 6px 18px #0007}
+#boost{position:absolute;right:calc(max(14px,2vw) + var(--sr));bottom:calc(max(16px,2vw) + var(--sb));width:92px;height:92px;border-radius:50%;background:var(--orange);color:#1b0a03;font-weight:900;font-size:19px;pointer-events:auto;display:none;box-shadow:inset 0 0 0 5px #fff3,0 6px 18px #0007}
 #boost:active{background:#ff8a5c}
 @media(hover:none),(pointer:coarse){#boost{display:block}.kb{display:none}}
 @media(hover:hover) and (pointer:fine){.tc{display:none}}
-.panel{align-items:center;justify-content:center;padding-top:44px}
+.panel{align-items:center;justify-content:center;padding-top:calc(44px + var(--st))}
 .card{padding:26px 30px 24px;width:min(440px,100%);display:grid;gap:14px}
 .card h2{font-size:30px}
 .card .big{font-size:clamp(60px,15vw,84px);font-weight:900;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
@@ -582,4 +582,5 @@ function boot(){size();reset();$('start').hidden=false;$('sb').textContent=save.
 const ready=document.fonts&&document.fonts.load?Promise.race([document.fonts.load('900 40px Overpass'),new Promise(r=>setTimeout(r,1800))]):Promise.resolve();
 ready.catch(()=>{}).then(()=>{drawAds();boot()});
 })()}catch(e){console.error(e);document.getElementById('load').textContent='This game needs WebGL 2. Try a current version of Chrome, Edge, Firefox or Safari.'}
-</script></body></html>
+</script>
+<script src="native.js"></script></body></html>
