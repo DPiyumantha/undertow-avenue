@@ -1,0 +1,10 @@
+{
+  "name": "undertow-avenue",
+  "private": true,
+  "description": "Build dependencies for Undertow Avenue. Run python3 src/build.py after npm install.",
+  "dependencies": {
+    "@fontsource/overpass": "5.3.1",
+    "three": "0.160.0"
+  },
+  "devDependencies": {}
+}
